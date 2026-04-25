@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Click Drive - Sign Up</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;family=Inter:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#0055ff",
+                        "surface-container": "#eee9e0",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#1a1a1a",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#d6d1c9",
+                        "tertiary-fixed-dim": "#a8c6ff",
+                        "outline-variant": "#d0cbc3",
+                        "on-background": "#1a1a1a",
+                        "surface-variant": "#e8e3da",
+                        "on-secondary-fixed-variant": "#1a1a1a",
+                        "secondary-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface": "#f5f0e8",
+                        "primary-container": "#ffcc00",
+                        "on-primary-fixed-variant": "#1a1a1a",
+                        "on-primary-container": "#1a1a1a",
+                        "on-secondary-container": "#1a1a1a",
+                        "inverse-surface": "#1a1a1a",
+                        "surface-container-low": "#f2ede5",
+                        "on-tertiary-fixed": "#1a1a1a",
+                        "tertiary-container": "#d6e3ff",
+                        "inverse-on-surface": "#f5f0e8",
+                        "primary-fixed-dim": "#e6b800",
+                        "on-tertiary-container": "#1a1a1a",
+                        "tertiary-fixed": "#d6e3ff",
+                        "on-error": "#ffffff",
+                        "surface-container-high": "#e8e3da",
+                        "secondary-fixed-dim": "#ffb3ab",
+                        "on-surface": "#1a1a1a",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#1a1a1a",
+                        "primary": "#1a1a1a",
+                        "error": "#cc0000",
+                        "primary-fixed": "#ffcc00",
+                        "surface-container-highest": "#e2ddd4",
+                        "on-surface-variant": "#4a4a4a",
+                        "background": "#f5f0e8",
+                        "secondary-fixed": "#ffdad6",
+                        "surface-bright": "#faf7f2",
+                        "on-primary-fixed": "#1a1a1a",
+                        "secondary": "#e63b2e",
+                        "on-secondary-fixed": "#1a1a1a",
+                        "on-tertiary-fixed-variant": "#1a1a1a",
+                        "outline": "#1a1a1a",
+                        "inverse-primary": "#f5f0e8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0rem",
+                        "lg": "0rem",
+                        "xl": "0rem",
+                        "full": "0rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk", "sans-serif"],
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Space Grotesk", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .neo-brutalist-border {
+            border: 3px solid #1a1a1a;
+        }
+        .neo-brutalist-shadow {
+            box-shadow: 6px 6px 0px 0px #1a1a1a;
+        }
+        .neo-brutalist-input {
+            border: none;
+            border-bottom: 3px solid #1a1a1a;
+            background: transparent;
+        }
+        .neo-brutalist-input:focus {
+            outline: none;
+            border-bottom-color: #0055ff;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col items-center justify-center p-4 selection:bg-primary-container selection:text-on-primary-container">
+<main class="w-full max-w-md w-full bg-surface-container-lowest neo-brutalist-border neo-brutalist-shadow p-8 md:p-12 relative overflow-hidden">
+<div aria-hidden="true" class="absolute -top-4 -right-4 w-16 h-16 bg-primary-container neo-brutalist-border z-0 hidden md:block"></div>
+<div aria-hidden="true" class="absolute bottom-4 -left-4 w-12 h-12 bg-secondary neo-brutalist-border z-0 hidden md:block"></div>
+<div class="relative z-10 flex flex-col items-center mb-8">
+<span class="material-symbols-outlined text-5xl text-primary mb-2" data-icon="directions_car">directions_car</span>
+<h1 class="font-headline text-4xl font-bold uppercase tracking-tighter text-center">Join Click Drive</h1>
+<p class="mt-2 text-on-surface-variant font-body text-sm text-center">Start your journey today.</p>
+</div>
+<form class="relative z-10 space-y-6 w-full">
+<div class="flex flex-col space-y-2">
+<label class="font-label font-bold text-sm uppercase tracking-wide" for="name">Full Name</label>
+<input class="neo-brutalist-input w-full py-3 px-2 text-lg font-body placeholder:text-outline-variant transition-colors" id="name" name="name" placeholder="JOHN DOE" required="" type="text"/>
+</div>
+<div class="flex flex-col space-y-2">
+<label class="font-label font-bold text-sm uppercase tracking-wide" for="email">Email Address</label>
+<input class="neo-brutalist-input w-full py-3 px-2 text-lg font-body placeholder:text-outline-variant transition-colors" id="email" name="email" placeholder="HELLO@EXAMPLE.COM" required="" type="email"/>
+</div>
+<div class="flex flex-col space-y-2">
+<label class="font-label font-bold text-sm uppercase tracking-wide" for="password">Password</label>
+<input class="neo-brutalist-input w-full py-3 px-2 text-lg font-body placeholder:text-outline-variant transition-colors" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+</div>
+<button class="w-full bg-primary-container text-on-primary-container font-headline font-bold text-xl uppercase py-4 mt-8 neo-brutalist-border hover:bg-on-background hover:text-surface-container-lowest transition-colors duration-200" type="submit">
+                Sign Up Now
+            </button>
+</form>
+<div class="relative z-10 mt-8 text-center border-t-3 border-outline pt-6">
+<p class="font-body text-sm text-on-surface-variant">
+                Already have an account? 
+                <a class="font-bold text-tertiary hover:text-secondary hover:underline transition-colors uppercase ml-1 tracking-wide" href="#">Log In Here</a>
+</p>
+</div>
+</main>
+<footer class="mt-12 text-center">
+<p class="font-label text-xs uppercase tracking-widest text-on-surface-variant">
+            © 2024 CLICK DRIVE — FORM FOLLOWS FUNCTION.
+        </p>
+</footer>
+</body></html>

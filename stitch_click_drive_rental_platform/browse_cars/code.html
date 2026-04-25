@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Click Drive - Car Listing</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700;900&amp;family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#0055ff",
+                        "surface-container": "#eee9e0",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#1a1a1a",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#d6d1c9",
+                        "tertiary-fixed-dim": "#a8c6ff",
+                        "outline-variant": "#d0cbc3",
+                        "on-background": "#1a1a1a",
+                        "surface-variant": "#e8e3da",
+                        "on-secondary-fixed-variant": "#1a1a1a",
+                        "secondary-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface": "#f5f0e8",
+                        "primary-container": "#ffcc00",
+                        "on-primary-fixed-variant": "#1a1a1a",
+                        "on-primary-container": "#1a1a1a",
+                        "on-secondary-container": "#1a1a1a",
+                        "inverse-surface": "#1a1a1a",
+                        "surface-container-low": "#f2ede5",
+                        "on-tertiary-fixed": "#1a1a1a",
+                        "tertiary-container": "#d6e3ff",
+                        "inverse-on-surface": "#f5f0e8",
+                        "primary-fixed-dim": "#e6b800",
+                        "on-tertiary-container": "#1a1a1a",
+                        "tertiary-fixed": "#d6e3ff",
+                        "on-error": "#ffffff",
+                        "surface-container-high": "#e8e3da",
+                        "secondary-fixed-dim": "#ffb3ab",
+                        "on-surface": "#1a1a1a",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#1a1a1a",
+                        "primary": "#1a1a1a",
+                        "error": "#cc0000",
+                        "primary-fixed": "#ffcc00",
+                        "surface-container-highest": "#e2ddd4",
+                        "on-surface-variant": "#4a4a4a",
+                        "background": "#f5f0e8",
+                        "secondary-fixed": "#ffdad6",
+                        "surface-bright": "#faf7f2",
+                        "on-primary-fixed": "#1a1a1a",
+                        "secondary": "#e63b2e",
+                        "on-secondary-fixed": "#1a1a1a",
+                        "on-tertiary-fixed-variant": "#1a1a1a",
+                        "outline": "#1a1a1a",
+                        "inverse-primary": "#f5f0e8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0rem",
+                        "lg": "0rem",
+                        "xl": "0rem",
+                        "full": "0rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk", "sans-serif"],
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Space Grotesk", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #f5f0e8; color: #1a1a1a; font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, h5, h6, .font-display, .font-headline { font-family: 'Space Grotesk', sans-serif; text-transform: uppercase; }
+        
+        /* Bauhaus custom classes */
+        .brutal-border { border: 3px solid #1a1a1a; }
+        .brutal-shadow { box-shadow: 6px 6px 0px 0px #1a1a1a; transition: all 0.1s ease; }
+        .brutal-shadow:hover { transform: translate(2px, 2px); box-shadow: 4px 4px 0px 0px #1a1a1a; }
+        .brutal-shadow:active { transform: translate(6px, 6px); box-shadow: 0px 0px 0px 0px #1a1a1a; }
+        .brutal-input { border-bottom: 3px solid #1a1a1a; border-top: none; border-left: none; border-right: none; background: transparent; padding: 0.5rem 0; outline: none; }
+        .brutal-input:focus { border-bottom-color: #0055ff; ring: 0; outline: none; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col pb-20 md:pb-0 font-body">
+<!-- TopAppBar (Web) -->
+<header class="hidden md:flex w-full bg-[#f5f0e8] text-[#1a1a1a] border-b-[3px] border-[#1a1a1a] sticky top-0 z-50">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-[1440px] mx-auto">
+<div class="flex items-center gap-8">
+<a class="text-3xl font-black text-[#1a1a1a] italic font-display uppercase tracking-tighter" href="#">CLICK DRIVE</a>
+<nav class="flex gap-6">
+<a class="font-['Space_Grotesk'] font-bold uppercase tracking-tighter text-[#1a1a1a] border-b-4 border-[#ffcc00] pb-1 hover:bg-[#ffcc00] hover:text-[#1a1a1a] transition-all duration-75 px-2" href="#">Browse</a>
+<a class="font-['Space_Grotesk'] font-bold uppercase tracking-tighter text-[#1a1a1a] opacity-70 hover:opacity-100 hover:bg-[#ffcc00] hover:text-[#1a1a1a] transition-all duration-75 px-2" href="#">List Car</a>
+<a class="font-['Space_Grotesk'] font-bold uppercase tracking-tighter text-[#1a1a1a] opacity-70 hover:opacity-100 hover:bg-[#ffcc00] hover:text-[#1a1a1a] transition-all duration-75 px-2" href="#">Support</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative brutal-border bg-white flex items-center px-2">
+<span class="material-symbols-outlined text-primary">search</span>
+<input class="border-none focus:ring-0 bg-transparent py-2 w-48 font-body font-medium" placeholder="Search destination..." type="text"/>
+</div>
+<button class="font-['Space_Grotesk'] font-bold uppercase tracking-tighter text-[#1a1a1a] hover:underline px-4">Log In</button>
+<button class="bg-[#ffcc00] text-[#1a1a1a] brutal-border px-6 py-2 font-['Space_Grotesk'] font-bold uppercase tracking-tighter hover:invert transition-colors brutal-shadow">Sign Up</button>
+</div>
+</div>
+</header>
+<!-- Main Content Layout -->
+<main class="flex-grow flex flex-col md:flex-row w-full max-w-[1440px] mx-auto border-x-[3px] border-primary">
+<!-- Sidebar Filters -->
+<aside class="w-full md:w-80 border-b-[3px] md:border-b-0 md:border-r-[3px] border-primary p-8 bg-surface-variant flex flex-col gap-8">
+<div>
+<h2 class="text-3xl font-display font-black mb-6 border-b-[3px] border-primary pb-2">FILTERS</h2>
+<!-- Location -->
+<div class="mb-8">
+<label class="block font-label font-bold uppercase mb-2">Location</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-0 top-3 text-on-surface-variant">location_on</span>
+<input class="brutal-input w-full pl-8 font-body font-bold text-lg" placeholder="City, Airport, Zip..." type="text" value="Berlin, DE"/>
+</div>
+</div>
+<!-- Dates -->
+<div class="mb-8 grid grid-cols-2 gap-4">
+<div>
+<label class="block font-label font-bold uppercase mb-2">Pick-up</label>
+<input class="brutal-input w-full font-body font-bold" type="date" value="2024-05-10"/>
+</div>
+<div>
+<label class="block font-label font-bold uppercase mb-2">Drop-off</label>
+<input class="brutal-input w-full font-body font-bold" type="date" value="2024-05-15"/>
+</div>
+</div>
+<!-- Price Range -->
+<div class="mb-8">
+<label class="block font-label font-bold uppercase mb-2 flex justify-between">
+<span>Max Price/Day</span>
+<span class="text-tertiary">€150</span>
+</label>
+<input class="w-full accent-primary h-2 bg-outline appearance-none brutal-border" max="500" min="30" type="range" value="150"/>
+</div>
+<!-- Car Type (Bauhaus style tags) -->
+<div class="mb-8">
+<label class="block font-label font-bold uppercase mb-4">Class</label>
+<div class="flex flex-wrap gap-2">
+<button class="bg-primary text-on-primary font-label font-bold uppercase px-3 py-1 brutal-border">All</button>
+<button class="bg-surface text-on-surface hover:bg-primary-container font-label font-bold uppercase px-3 py-1 brutal-border transition-colors">Compact</button>
+<button class="bg-surface text-on-surface hover:bg-primary-container font-label font-bold uppercase px-3 py-1 brutal-border transition-colors">SUV</button>
+<button class="bg-surface text-on-surface hover:bg-primary-container font-label font-bold uppercase px-3 py-1 brutal-border transition-colors">Luxury</button>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary brutal-border py-4 font-headline font-bold text-xl hover:invert transition-colors mt-auto brutal-shadow">APPLY FILTERS</button>
+</div>
+</aside>
+<!-- Car Grid -->
+<section class="flex-grow p-8 bg-background">
+<div class="flex justify-between items-end mb-8 border-b-[3px] border-primary pb-4">
+<h1 class="text-5xl font-display font-black leading-none">BERLIN FLEET</h1>
+<span class="font-body font-bold text-lg text-secondary">24 AVAILABLE</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-8">
+<!-- Card 1 -->
+<article class="bg-surface-container-lowest brutal-border flex flex-col brutal-shadow group">
+<div class="h-48 border-b-[3px] border-primary relative overflow-hidden bg-surface-dim">
+<img alt="Car" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300" data-alt="sleek modern electric sedan parked on a stark concrete surface with high contrast lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDegeuM16ji9IbL9rKRXYr4DqlCYu9eTtFK5lQ1kC85Kg7jg5Y7V8JIzh9oMuYCyjL7Z71vA_ck8F_LdPA_eSglQrfKAtniuYV4b5tANZBbYaVvqQLjvUcsn_CDj7MSPsMXKDYlGQu-VJEFHRzw54ws9ith01B6u98BIZ8Vcgaa5I5soJKmSGjyh8H3V6xq9TezCumtjL9X4p56C0q41FMC1hCRUp7sVJ0Ru7YwNrGUBZXjaNz3Mn37wKdOY6GKunhHtYfdaqEZeeI"/>
+<div class="absolute top-0 right-0 bg-primary-container text-primary font-headline font-black px-3 py-1 border-b-[3px] border-l-[3px] border-primary">
+                            €85/DAY
+                        </div>
+</div>
+<div class="p-4 flex-grow flex flex-col justify-between">
+<div>
+<h3 class="font-display font-black text-2xl leading-none mb-1">VOLTO E-LINE</h3>
+<p class="font-body font-bold text-outline-variant mb-4 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span> Mitte, Berlin
+                            </p>
+</div>
+<div class="flex justify-between items-center border-t-[3px] border-primary pt-4 mt-4">
+<div class="flex gap-3 text-sm font-bold">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">local_gas_station</span> EV</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">settings</span> Auto</span>
+</div>
+<button class="bg-tertiary text-on-tertiary font-label font-bold px-4 py-2 brutal-border hover:invert transition-colors">BOOK</button>
+</div>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="bg-surface-container-lowest brutal-border flex flex-col brutal-shadow group">
+<div class="h-48 border-b-[3px] border-primary relative overflow-hidden bg-surface-dim">
+<img alt="Car" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300" data-alt="classic boxy offroad suv parked in front of brutalist architecture under harsh sunlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCneKwiAn362wKIqJozj0Rlt8RpJUP_j_fU4liKRNkcdFlVBkznNLMvbVzUjvoYr8ort_0flTpYwzN11XyzMdoYcuOsX_FePMq6PmLDuG4Vp-iaCcisq7OOdrI-gi8KtVUSUEQXMnW8dGZ5cQei-YhryXIs-xpmeRdUbj4rg03kEywCT1mR3MyGfFTeh5zoOVUFJmWQEb6ZuensmlxeuBiz5R71gM_O41h5rKQI0-_aSqEpZaB3CbS1l35LO_XF2-ZoA0PijfjXHGw"/>
+<div class="absolute top-0 right-0 bg-primary-container text-primary font-headline font-black px-3 py-1 border-b-[3px] border-l-[3px] border-primary">
+                            €120/DAY
+                        </div>
+</div>
+<div class="p-4 flex-grow flex flex-col justify-between">
+<div>
+<h3 class="font-display font-black text-2xl leading-none mb-1">KRAFT X-4</h3>
+<p class="font-body font-bold text-outline-variant mb-4 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span> Kreuzberg, Berlin
+                            </p>
+</div>
+<div class="flex justify-between items-center border-t-[3px] border-primary pt-4 mt-4">
+<div class="flex gap-3 text-sm font-bold">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">local_gas_station</span> Petrol</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">settings</span> Manual</span>
+</div>
+<button class="bg-tertiary text-on-tertiary font-label font-bold px-4 py-2 brutal-border hover:invert transition-colors">BOOK</button>
+</div>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="bg-surface-container-lowest brutal-border flex flex-col brutal-shadow group">
+<div class="h-48 border-b-[3px] border-primary relative overflow-hidden bg-surface-dim">
+<div class="absolute inset-0 bg-secondary/20 z-10 group-hover:bg-transparent transition-all"></div>
+<img alt="Car" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-300" data-alt="compact geometric hatchback city car in minimalist industrial setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKNX2yzx4JuMS5C90IbVgqCTRD9IxUCwCR2_UHA42ZJzMGmEtFM8kA3ygOitGYrQdduBEtGjr2n0G4TV-I3rpK_ntkGajwV2v1oNQh-g6tF0DM3vc2-U_4HIaQAscM4INFFAH3TVH8cgDVQqGCVztw6uJ7l7b5gxCx52ac6IYelitvzc-wUahHunw7pK1qq5vgvzWuUSAx3VnzT7atXLVOjh_vO6yBx8gI62fqMxHVW9u4dfFLs7mMKgJ5QJfknM9qIvSeP18HElY"/>
+<div class="absolute top-0 right-0 bg-primary-container text-primary font-headline font-black px-3 py-1 border-b-[3px] border-l-[3px] border-primary z-20">
+                            €45/DAY
+                        </div>
+</div>
+<div class="p-4 flex-grow flex flex-col justify-between">
+<div>
+<h3 class="font-display font-black text-2xl leading-none mb-1">STADT C-1</h3>
+<p class="font-body font-bold text-outline-variant mb-4 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span> Tegel, Berlin
+                            </p>
+</div>
+<div class="flex justify-between items-center border-t-[3px] border-primary pt-4 mt-4">
+<div class="flex gap-3 text-sm font-bold">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">local_gas_station</span> Hybrid</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-base">settings</span> Auto</span>
+</div>
+<button class="bg-tertiary text-on-tertiary font-label font-bold px-4 py-2 brutal-border hover:invert transition-colors">BOOK</button>
+</div>
+</div>
+</article>
+</div>
+<div class="mt-12 flex justify-center">
+<button class="bg-surface text-on-surface border-[3px] border-primary px-8 py-4 font-headline font-black text-xl hover:bg-primary hover:text-on-primary transition-colors brutal-shadow">LOAD MORE</button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t-[3px] border-[#1a1a1a] bg-[#1a1a1a] text-[#f5f0e8] mt-auto">
+<div class="flex flex-col md:flex-row justify-between items-center w-full p-12 gap-6 max-w-[1440px] mx-auto border-x-[3px] border-[#1a1a1a]">
+<div class="text-[#ffcc00] font-black font-display text-2xl italic tracking-tighter">
+                CLICK DRIVE
+            </div>
+<nav class="flex gap-6 font-['Space_Grotesk'] uppercase text-xs tracking-widest">
+<a class="text-[#f5f0e8] opacity-60 hover:text-[#e63b2e] transition-colors" href="#">Terms</a>
+<a class="text-[#f5f0e8] opacity-60 hover:text-[#e63b2e] transition-colors" href="#">Privacy</a>
+<a class="text-[#f5f0e8] opacity-60 hover:text-[#e63b2e] transition-colors" href="#">Fleet</a>
+<a class="text-[#f5f0e8] opacity-60 hover:text-[#e63b2e] transition-colors" href="#">Careers</a>
+</nav>
+<div class="font-['Space_Grotesk'] uppercase text-xs tracking-widest text-[#f5f0e8] opacity-60">
+                © 2024 CLICK DRIVE — FORM FOLLOWS FUNCTION.
+            </div>
+</div>
+</footer>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 bg-[#f5f0e8] border-t-[3px] border-[#1a1a1a]">
+<a class="flex flex-col items-center justify-center text-[#1a1a1a] opacity-80 hover:bg-[#0055ff] hover:text-white transition-transform active:scale-95 w-full h-full border-r-[3px] border-primary" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-['Space_Grotesk'] font-bold text-[10px] uppercase">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#ffcc00] text-[#1a1a1a] border-x-[2px] border-[#1a1a1a] h-full px-4 w-full active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">search</span>
+<span class="font-['Space_Grotesk'] font-bold text-[10px] uppercase">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#1a1a1a] opacity-80 hover:bg-[#0055ff] hover:text-white transition-transform active:scale-95 w-full h-full border-l-[3px] border-primary" href="#">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="font-['Space_Grotesk'] font-bold text-[10px] uppercase">Upload</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#1a1a1a] opacity-80 hover:bg-[#0055ff] hover:text-white transition-transform active:scale-95 w-full h-full border-l-[3px] border-primary" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-['Space_Grotesk'] font-bold text-[10px] uppercase">Profile</span>
+</a>
+</nav>
+</body></html>

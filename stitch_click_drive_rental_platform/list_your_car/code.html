@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Click Drive - Upload Car</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700;900&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#0055ff",
+                        "surface-container": "#eee9e0",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#1a1a1a",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#d6d1c9",
+                        "tertiary-fixed-dim": "#a8c6ff",
+                        "outline-variant": "#d0cbc3",
+                        "on-background": "#1a1a1a",
+                        "surface-variant": "#e8e3da",
+                        "on-secondary-fixed-variant": "#1a1a1a",
+                        "secondary-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface": "#f5f0e8",
+                        "primary-container": "#ffcc00",
+                        "on-primary-fixed-variant": "#1a1a1a",
+                        "on-primary-container": "#1a1a1a",
+                        "on-secondary-container": "#1a1a1a",
+                        "inverse-surface": "#1a1a1a",
+                        "surface-container-low": "#f2ede5",
+                        "on-tertiary-fixed": "#1a1a1a",
+                        "tertiary-container": "#d6e3ff",
+                        "inverse-on-surface": "#f5f0e8",
+                        "primary-fixed-dim": "#e6b800",
+                        "on-tertiary-container": "#1a1a1a",
+                        "tertiary-fixed": "#d6e3ff",
+                        "on-error": "#ffffff",
+                        "surface-container-high": "#e8e3da",
+                        "secondary-fixed-dim": "#ffb3ab",
+                        "on-surface": "#1a1a1a",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#1a1a1a",
+                        "primary": "#1a1a1a",
+                        "error": "#cc0000",
+                        "primary-fixed": "#ffcc00",
+                        "surface-container-highest": "#e2ddd4",
+                        "on-surface-variant": "#4a4a4a",
+                        "background": "#f5f0e8",
+                        "secondary-fixed": "#ffdad6",
+                        "surface-bright": "#faf7f2",
+                        "on-primary-fixed": "#1a1a1a",
+                        "secondary": "#e63b2e",
+                        "on-secondary-fixed": "#1a1a1a",
+                        "on-tertiary-fixed-variant": "#1a1a1a",
+                        "outline": "#1a1a1a",
+                        "inverse-primary": "#f5f0e8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0rem",
+                        "lg": "0rem",
+                        "xl": "0rem",
+                        "full": "0rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk", "sans-serif"],
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Space Grotesk", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-[#f5f0e8] dark:bg-zinc-900 text-[#1a1a1a] dark:text-zinc-100 font-['Space_Grotesk'] font-bold uppercase tracking-tighter docked full-width top-0 border-b-[3px] border-[#1a1a1a] dark:border-zinc-100 shadow-[4px_4px_0px_0px_#1a1a1a] dark:shadow-[4px_4px_0px_0px_#ffffff] z-50 sticky">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-[1440px] mx-auto">
+<div class="text-3xl font-black text-[#1a1a1a] dark:text-zinc-100 italic">
+                CLICK DRIVE
+            </div>
+<nav class="hidden md:flex gap-8 items-center border-b-[3px] border-[#1a1a1a]">
+<a class="text-[#1a1a1a] opacity-70 hover:opacity-100 hover:bg-[#ffcc00] hover:text-[#1a1a1a] transition-all duration-75 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none p-2" href="#">Browse</a>
+<a class="text-[#1a1a1a] border-b-4 border-[#ffcc00] pb-1 hover:bg-[#ffcc00] hover:text-[#1a1a1a] transition-all duration-75 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none p-2" href="#">List Car</a>
+<a class="text-[#1a1a1a] opacity-70 hover:opacity-100 hover:bg-[#ffcc00] hover:text-[#1a1a1a] transition-all duration-75 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none p-2" href="#">Support</a>
+</nav>
+<div class="flex gap-4">
+<button class="font-['Space_Grotesk'] font-bold uppercase tracking-tighter border-2 border-primary bg-background text-primary px-6 py-2 hover:bg-primary hover:text-background transition-colors active:translate-x-[2px] active:translate-y-[2px]">Log In</button>
+<button class="font-['Space_Grotesk'] font-bold uppercase tracking-tighter border-2 border-primary bg-primary text-background px-6 py-2 hover:bg-primary-container hover:text-primary transition-colors shadow-[4px_4px_0px_0px_#1a1a1a] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none">Sign Up</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow w-full max-w-[1440px] mx-auto px-6 py-12 flex flex-col md:flex-row gap-12 items-start justify-center pb-24 md:pb-12">
+<!-- Left Column: Form Header & Identity -->
+<div class="w-full md:w-1/3 flex flex-col gap-8 md:sticky md:top-32">
+<div>
+<h1 class="font-headline text-5xl md:text-7xl font-black uppercase tracking-tighter text-primary leading-none mb-4">
+                    List<br/>Your<br/>Machine
+                </h1>
+<p class="font-body text-on-surface-variant text-lg border-l-4 border-secondary pl-4 py-2">
+                    Turn idle time into earnings. Provide raw details below to launch your vehicle onto the grid.
+                </p>
+</div>
+<div class="hidden md:flex flex-col gap-4 border-[3px] border-primary p-6 bg-surface-variant shadow-[6px_6px_0px_0px_#1a1a1a]">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-4xl text-tertiary">speed</span>
+<span class="font-headline font-bold text-xl uppercase tracking-tighter">Fast Setup</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-4xl text-secondary">verified_user</span>
+<span class="font-headline font-bold text-xl uppercase tracking-tighter">Verified Drivers</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-4xl text-primary-container">payments</span>
+<span class="font-headline font-bold text-xl uppercase tracking-tighter">Instant Payouts</span>
+</div>
+</div>
+</div>
+<!-- Right Column: Form -->
+<form class="w-full md:w-2/3 flex flex-col gap-12">
+<!-- Step 1: Visuals -->
+<section class="border-[3px] border-primary p-8 bg-surface shadow-[8px_8px_0px_0px_#1a1a1a] relative">
+<div class="absolute -top-5 -left-5 bg-primary text-background font-headline font-black text-2xl px-4 py-2 border-[3px] border-primary">
+                    01. VISUALS
+                </div>
+<div class="mt-4 flex flex-col gap-6">
+<label class="font-headline font-bold text-2xl uppercase tracking-tighter flex justify-between items-end border-b-2 border-primary pb-2">
+                        Upload Hero Image
+                        <span class="material-symbols-outlined text-tertiary">photo_camera</span>
+</label>
+<div class="border-4 border-dashed border-primary bg-surface-variant h-64 flex flex-col items-center justify-center cursor-pointer hover:bg-tertiary hover:text-background hover:border-solid transition-colors group">
+<span class="material-symbols-outlined text-6xl mb-4 group-hover:scale-110 transition-transform">upload_file</span>
+<span class="font-headline font-bold uppercase tracking-widest">Drag &amp; Drop High-Res Image</span>
+<span class="font-body text-sm mt-2 opacity-70">JPG, PNG up to 10MB</span>
+</div>
+</div>
+</section>
+<!-- Step 2: Specs -->
+<section class="border-[3px] border-primary p-8 bg-surface shadow-[8px_8px_0px_0px_#1a1a1a] relative">
+<div class="absolute -top-5 -left-5 bg-primary text-background font-headline font-black text-2xl px-4 py-2 border-[3px] border-primary">
+                    02. SPECS
+                </div>
+<div class="mt-4 flex flex-col gap-8">
+<div class="flex flex-col gap-2">
+<label class="font-headline font-bold text-xl uppercase tracking-tighter" for="car-name">Make &amp; Model</label>
+<input class="w-full bg-transparent border-0 border-b-[3px] border-primary px-0 py-3 text-2xl font-body focus:ring-0 focus:border-tertiary transition-colors placeholder-on-surface-variant/50" id="car-name" placeholder="e.g. Porsche 911 Carrera S" type="text"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-headline font-bold text-xl uppercase tracking-tighter" for="car-desc">Description</label>
+<textarea class="w-full bg-transparent border-0 border-b-[3px] border-primary px-0 py-3 text-lg font-body focus:ring-0 focus:border-tertiary transition-colors placeholder-on-surface-variant/50 resize-none" id="car-desc" placeholder="Highlight the raw power, comfort, or unique features..." rows="3"></textarea>
+</div>
+</div>
+</section>
+<!-- Step 3: Logistics -->
+<section class="border-[3px] border-primary p-8 bg-surface shadow-[8px_8px_0px_0px_#1a1a1a] relative">
+<div class="absolute -top-5 -left-5 bg-primary text-background font-headline font-black text-2xl px-4 py-2 border-[3px] border-primary">
+                    03. LOGISTICS
+                </div>
+<div class="mt-4 flex flex-col md:flex-row gap-8">
+<div class="flex-1 flex flex-col gap-2">
+<label class="font-headline font-bold text-xl uppercase tracking-tighter flex items-center gap-2" for="car-price">
+                            Daily Rate <span class="material-symbols-outlined text-sm">payments</span>
+</label>
+<div class="relative">
+<span class="absolute left-0 top-3 font-headline font-bold text-2xl">$</span>
+<input class="w-full bg-transparent border-0 border-b-[3px] border-primary pl-6 py-3 text-2xl font-headline font-bold focus:ring-0 focus:border-secondary transition-colors placeholder-on-surface-variant/50" id="car-price" placeholder="0.00" type="number"/>
+</div>
+</div>
+<div class="flex-1 flex flex-col gap-2">
+<label class="font-headline font-bold text-xl uppercase tracking-tighter flex items-center gap-2" for="car-location">
+                            Base Location <span class="material-symbols-outlined text-sm">location_on</span>
+</label>
+<input class="w-full bg-transparent border-0 border-b-[3px] border-primary px-0 py-3 text-2xl font-body focus:ring-0 focus:border-secondary transition-colors placeholder-on-surface-variant/50" id="car-location" placeholder="City, Zip" type="text"/>
+</div>
+</div>
+</section>
+<!-- Submit Action -->
+<div class="mt-8">
+<button class="w-full bg-primary-container text-primary border-[3px] border-primary font-headline font-black text-3xl uppercase tracking-tighter py-6 hover:bg-primary hover:text-primary-container transition-colors shadow-[8px_8px_0px_0px_#1a1a1a] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none flex items-center justify-center gap-4" type="submit">
+                    List Car
+                    <span class="material-symbols-outlined text-4xl">rocket_launch</span>
+</button>
+</div>
+</form>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 bg-[#f5f0e8] dark:bg-zinc-900 border-t-[3px] border-[#1a1a1a] dark:border-zinc-100 font-['Space_Grotesk'] font-bold text-[10px] uppercase">
+<a class="flex flex-col items-center justify-center text-[#1a1a1a] dark:text-zinc-400 opacity-80 hover:bg-[#0055ff] hover:text-white transition-transform active:scale-95 w-full h-full" href="#">
+<span class="material-symbols-outlined">home</span>
+<span>Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#1a1a1a] dark:text-zinc-400 opacity-80 hover:bg-[#0055ff] hover:text-white transition-transform active:scale-95 w-full h-full" href="#">
+<span class="material-symbols-outlined">search</span>
+<span>Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#ffcc00] text-[#1a1a1a] border-x-[2px] border-[#1a1a1a] h-full px-4 hover:bg-[#0055ff] hover:text-white transition-transform active:scale-95 w-full" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+<span>Upload</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#1a1a1a] dark:text-zinc-400 opacity-80 hover:bg-[#0055ff] hover:text-white transition-transform active:scale-95 w-full h-full" href="#">
+<span class="material-symbols-outlined">person</span>
+<span>Profile</span>
+</a>
+</nav>
+</body></html>

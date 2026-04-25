@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Click Drive - Booking &amp; Payment</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#0055ff",
+                        "surface-container": "#eee9e0",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#1a1a1a",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#d6d1c9",
+                        "tertiary-fixed-dim": "#a8c6ff",
+                        "outline-variant": "#d0cbc3",
+                        "on-background": "#1a1a1a",
+                        "surface-variant": "#e8e3da",
+                        "on-secondary-fixed-variant": "#1a1a1a",
+                        "secondary-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface": "#f5f0e8",
+                        "primary-container": "#ffcc00",
+                        "on-primary-fixed-variant": "#1a1a1a",
+                        "on-primary-container": "#1a1a1a",
+                        "on-secondary-container": "#1a1a1a",
+                        "inverse-surface": "#1a1a1a",
+                        "surface-container-low": "#f2ede5",
+                        "on-tertiary-fixed": "#1a1a1a",
+                        "tertiary-container": "#d6e3ff",
+                        "inverse-on-surface": "#f5f0e8",
+                        "primary-fixed-dim": "#e6b800",
+                        "on-tertiary-container": "#1a1a1a",
+                        "tertiary-fixed": "#d6e3ff",
+                        "on-error": "#ffffff",
+                        "surface-container-high": "#e8e3da",
+                        "secondary-fixed-dim": "#ffb3ab",
+                        "on-surface": "#1a1a1a",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#1a1a1a",
+                        "primary": "#1a1a1a",
+                        "error": "#cc0000",
+                        "primary-fixed": "#ffcc00",
+                        "surface-container-highest": "#e2ddd4",
+                        "on-surface-variant": "#4a4a4a",
+                        "background": "#f5f0e8",
+                        "secondary-fixed": "#ffdad6",
+                        "surface-bright": "#faf7f2",
+                        "on-primary-fixed": "#1a1a1a",
+                        "secondary": "#e63b2e",
+                        "on-secondary-fixed": "#1a1a1a",
+                        "on-tertiary-fixed-variant": "#1a1a1a",
+                        "outline": "#1a1a1a",
+                        "inverse-primary": "#f5f0e8"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk", "sans-serif"],
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Space Grotesk", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom offset shadow utility for neo-brutalism */
+        .shadow-brutal {
+            box-shadow: 6px 6px 0px 0px #1a1a1a;
+        }
+        .shadow-brutal-sm {
+            box-shadow: 4px 4px 0px 0px #1a1a1a;
+        }
+        .shadow-brutal-active:active {
+            box-shadow: 2px 2px 0px 0px #1a1a1a;
+            transform: translate(4px, 4px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-6 py-4 max-w-[1440px] mx-auto bg-[#f5f0e8] border-b-[3px] border-[#1a1a1a] shadow-[4px_4px_0px_0px_#1a1a1a] sticky top-0 z-40">
+<div class="flex items-center gap-8">
+<a class="text-3xl font-black text-[#1a1a1a] italic font-['Space_Grotesk'] tracking-tighter uppercase" href="#">CLICK DRIVE</a>
+<nav class="hidden md:flex gap-6 font-['Space_Grotesk'] font-bold uppercase tracking-tighter text-[#1a1a1a]">
+<a class="text-[#1a1a1a] opacity-70 hover:opacity-100 hover:bg-[#ffcc00] hover:text-[#1a1a1a] transition-all duration-75 px-2 py-1 active:translate-x-[2px] active:translate-y-[2px]" href="#">Browse</a>
+<a class="text-[#1a1a1a] opacity-70 hover:opacity-100 hover:bg-[#ffcc00] hover:text-[#1a1a1a] transition-all duration-75 px-2 py-1 active:translate-x-[2px] active:translate-y-[2px]" href="#">List Car</a>
+<a class="text-[#1a1a1a] opacity-70 hover:opacity-100 hover:bg-[#ffcc00] hover:text-[#1a1a1a] transition-all duration-75 px-2 py-1 active:translate-x-[2px] active:translate-y-[2px]" href="#">Support</a>
+</nav>
+</div>
+<div class="hidden md:flex items-center gap-4 font-['Space_Grotesk'] font-bold uppercase tracking-tighter">
+<button class="text-[#1a1a1a] px-4 py-2 hover:bg-[#ffcc00] transition-all duration-75 border-2 border-transparent hover:border-[#1a1a1a] active:translate-x-[2px] active:translate-y-[2px]">Log In</button>
+<button class="bg-[#1a1a1a] text-[#f5f0e8] px-6 py-2 border-2 border-[#1a1a1a] hover:bg-[#ffcc00] hover:text-[#1a1a1a] transition-all duration-75 shadow-[4px_4px_0px_0px_#1a1a1a] hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px]">Sign Up</button>
+</div>
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined text-3xl">menu</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 flex flex-col md:flex-row gap-12 lg:gap-24 relative z-10">
+<!-- Left Column: Booking Summary -->
+<section class="w-full md:w-5/12 lg:w-1/3 flex flex-col gap-8 order-2 md:order-1">
+<div class="border-[3px] border-primary bg-surface p-6 shadow-brutal flex flex-col gap-6">
+<h2 class="font-headline font-bold text-3xl uppercase tracking-tighter border-b-[3px] border-primary pb-4">SUMMARY</h2>
+<div class="flex gap-4 items-center">
+<img alt="Sleek black vintage sports car parked in an urban concrete environment, harsh sunlight and deep shadows emphasizing its geometric lines" class="w-24 h-24 object-cover border-2 border-primary grayscale hover:grayscale-0 transition-all duration-300" data-alt="Sleek black vintage sports car parked in an urban concrete environment, harsh sunlight and deep shadows emphasizing its geometric lines" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDm9lax3h1AHuXsCLZoaP8UPSCDt2z0qOjFhROaWUYvByXSwwWxxfCAlnyqutljHc3xY_dc2HkHQJs3-8lkWd5pFIMz4Q5L-6g0mwLlDcfHK3ADZ5kby4Y_SqoZ5XxSe6qPAmBEzW6byt1CayLmMjCUU050TQQ0vNXulFByGnYJOjvngJr2UbP8nYrQEqY88hi9Zdz1a6PdDmN89wawfyIDAZ2iugTkt5bnrBDRG72cMpSjAOoLiiNM9YL5cRFJ3IVUgM2Fn3qhxEQ"/>
+<div class="flex flex-col">
+<span class="font-headline font-bold text-xl uppercase leading-tight">Polestar 2</span>
+<span class="font-body text-on-surface-variant text-sm">Long Range Dual Motor</span>
+<div class="flex items-center gap-1 mt-1 text-primary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold text-sm">4.9</span>
+<span class="text-on-surface-variant text-xs">(128 trips)</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-3 font-body text-sm border-t-[3px] border-primary pt-6">
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant font-medium">Daily Rate</span>
+<span class="font-bold font-headline text-base">$145.00</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant font-medium">Days (x3)</span>
+<span class="font-bold font-headline text-base">$435.00</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant font-medium">Protection Plan</span>
+<span class="font-bold font-headline text-base">$60.00</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant font-medium">Taxes &amp; Fees</span>
+<span class="font-bold font-headline text-base">$48.50</span>
+</div>
+</div>
+<div class="flex justify-between items-end border-t-[3px] border-primary pt-6 mt-2">
+<span class="font-headline font-bold text-xl uppercase">Total</span>
+<span class="font-headline font-black text-4xl text-primary">$543.50</span>
+</div>
+</div>
+<div class="border-[3px] border-primary bg-primary-container p-6 shadow-brutal">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">shield</span>
+<div>
+<h3 class="font-headline font-bold text-lg uppercase tracking-tight mb-1">Premium Protection</h3>
+<p class="font-body text-sm text-primary leading-relaxed">Includes $1M liability insurance and 24/7 roadside assistance. No deductible.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Column: Payment Form -->
+<section class="w-full md:w-7/12 lg:w-2/3 flex flex-col gap-8 order-1 md:order-2">
+<div>
+<h1 class="font-headline font-black text-6xl md:text-8xl uppercase tracking-tighter leading-none mb-4">PAYMENT</h1>
+<p class="font-body text-lg text-on-surface-variant max-w-xl">Secure your booking. Enter your payment details below to finalize the transaction.</p>
+</div>
+<form class="flex flex-col gap-8 mt-4 relative">
+<!-- Card Elements -->
+<div class="flex flex-col gap-6 p-8 border-[3px] border-primary bg-surface shadow-brutal relative z-10">
+<h3 class="font-headline font-bold text-2xl uppercase tracking-tighter border-b-[3px] border-primary pb-2 w-max mb-2">CARD DETAILS</h3>
+<div class="flex flex-col gap-2">
+<label class="font-headline font-bold uppercase text-sm tracking-widest text-primary" for="cardholder">Cardholder Name</label>
+<input class="w-full bg-transparent border-0 border-b-[3px] border-primary focus:border-tertiary focus:ring-0 px-0 py-3 font-headline font-bold text-xl uppercase placeholder:text-surface-dim transition-colors rounded-none" id="cardholder" name="cardholder" placeholder="JOHN DOE" type="text"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-headline font-bold uppercase text-sm tracking-widest text-primary" for="cardnumber">Card Number</label>
+<div class="relative">
+<input class="w-full bg-transparent border-0 border-b-[3px] border-primary focus:border-tertiary focus:ring-0 px-0 py-3 font-headline font-bold text-xl placeholder:text-surface-dim transition-colors rounded-none pr-12 tracking-widest" id="cardnumber" name="cardnumber" placeholder="0000 0000 0000 0000" type="text"/>
+<span class="material-symbols-outlined absolute right-0 top-1/2 -translate-y-1/2 text-primary">credit_card</span>
+</div>
+</div>
+<div class="flex gap-6">
+<div class="flex flex-col gap-2 w-1/2">
+<label class="font-headline font-bold uppercase text-sm tracking-widest text-primary" for="exp">EXP Date</label>
+<input class="w-full bg-transparent border-0 border-b-[3px] border-primary focus:border-tertiary focus:ring-0 px-0 py-3 font-headline font-bold text-xl placeholder:text-surface-dim transition-colors rounded-none tracking-widest" id="exp" name="exp" placeholder="MM/YY" type="text"/>
+</div>
+<div class="flex flex-col gap-2 w-1/2">
+<label class="font-headline font-bold uppercase text-sm tracking-widest text-primary" for="cvc">CVC</label>
+<input class="w-full bg-transparent border-0 border-b-[3px] border-primary focus:border-tertiary focus:ring-0 px-0 py-3 font-headline font-bold text-xl placeholder:text-surface-dim transition-colors rounded-none tracking-widest" id="cvc" name="cvc" placeholder="123" type="text"/>
+</div>
+</div>
+</div>
+<!-- Action -->
+<button class="w-full bg-primary text-surface font-headline font-bold text-2xl uppercase tracking-tighter py-6 border-[3px] border-primary shadow-brutal shadow-brutal-active hover:bg-primary-container hover:text-primary transition-colors flex items-center justify-center gap-4 group" type="button">
+<span>CONFIRM PAYMENT</span>
+<span class="material-symbols-outlined text-3xl group-hover:translate-x-2 transition-transform">arrow_forward</span>
+</button>
+</form>
+<!-- Success State Overlay (Hidden by default, shown for demonstration if active class added) -->
+<!-- Add class 'flex' and remove 'hidden' to preview -->
+<div class="hidden absolute inset-0 z-50 bg-background/90 backdrop-blur-sm flex-col items-center justify-center p-6">
+<div class="bg-primary-container border-[3px] border-primary p-12 shadow-brutal flex flex-col items-center text-center max-w-lg relative animate-[slide-up_0.3s_ease-out]">
+<button class="absolute top-4 right-4 text-primary hover:text-secondary transition-colors">
+<span class="material-symbols-outlined text-3xl">close</span>
+</button>
+<span class="material-symbols-outlined text-8xl mb-6 text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<h2 class="font-headline font-black text-5xl uppercase tracking-tighter mb-4 text-primary">BOOKED</h2>
+<p class="font-body text-lg font-medium mb-8">Your Polestar 2 is reserved. A confirmation email has been sent to your inbox.</p>
+<a class="bg-surface border-[3px] border-primary px-8 py-4 font-headline font-bold uppercase tracking-widest shadow-brutal shadow-brutal-active hover:bg-primary hover:text-surface transition-colors" href="#">View Itinerary</a>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t-[3px] border-[#1a1a1a] bg-[#1a1a1a] p-12 mt-auto">
+<div class="max-w-[1440px] mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+<span class="font-['Space_Grotesk'] uppercase text-xs tracking-widest text-[#f5f0e8]">© 2024 CLICK DRIVE — FORM FOLLOWS FUNCTION.</span>
+<div class="flex gap-6 font-['Space_Grotesk'] uppercase text-xs tracking-widest">
+<a class="text-[#f5f0e8] opacity-60 hover:text-[#e63b2e] transition-colors" href="#">Terms</a>
+<a class="text-[#f5f0e8] opacity-60 hover:text-[#e63b2e] transition-colors" href="#">Privacy</a>
+<a class="text-[#f5f0e8] opacity-60 hover:text-[#e63b2e] transition-colors" href="#">Fleet</a>
+<a class="text-[#f5f0e8] opacity-60 hover:text-[#e63b2e] transition-colors" href="#">Careers</a>
+</div>
+<span class="text-[#ffcc00] font-black font-['Space_Grotesk'] uppercase text-xl italic tracking-tighter">CD</span>
+</div>
+</footer>
+</body></html>

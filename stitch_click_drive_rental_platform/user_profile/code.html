@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>User Profile - Click Drive</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        tertiary: "#0055ff",
+                        "surface-container": "#eee9e0",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#1a1a1a",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#d6d1c9",
+                        "tertiary-fixed-dim": "#a8c6ff",
+                        "outline-variant": "#d0cbc3",
+                        "on-background": "#1a1a1a",
+                        "surface-variant": "#e8e3da",
+                        "on-secondary-fixed-variant": "#1a1a1a",
+                        "secondary-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        surface: "#f5f0e8",
+                        "primary-container": "#ffcc00",
+                        "on-primary-fixed-variant": "#1a1a1a",
+                        "on-primary-container": "#1a1a1a",
+                        "on-secondary-container": "#1a1a1a",
+                        "inverse-surface": "#1a1a1a",
+                        "surface-container-low": "#f2ede5",
+                        "on-tertiary-fixed": "#1a1a1a",
+                        "tertiary-container": "#d6e3ff",
+                        "inverse-on-surface": "#f5f0e8",
+                        "primary-fixed-dim": "#e6b800",
+                        "on-tertiary-container": "#1a1a1a",
+                        "tertiary-fixed": "#d6e3ff",
+                        "on-error": "#ffffff",
+                        "surface-container-high": "#e8e3da",
+                        "secondary-fixed-dim": "#ffb3ab",
+                        "on-surface": "#1a1a1a",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#1a1a1a",
+                        primary: "#1a1a1a",
+                        error: "#cc0000",
+                        "primary-fixed": "#ffcc00",
+                        "surface-container-highest": "#e2ddd4",
+                        "on-surface-variant": "#4a4a4a",
+                        background: "#f5f0e8",
+                        "secondary-fixed": "#ffdad6",
+                        "surface-bright": "#faf7f2",
+                        "on-primary-fixed": "#1a1a1a",
+                        secondary: "#e63b2e",
+                        "on-secondary-fixed": "#1a1a1a",
+                        "on-tertiary-fixed-variant": "#1a1a1a",
+                        outline: "#1a1a1a",
+                        "inverse-primary": "#f5f0e8"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.125rem",
+                        lg: "0.25rem",
+                        xl: "0.5rem",
+                        full: "0.75rem"
+                    },
+                    fontFamily: {
+                        headline: ["Space Grotesk"],
+                        display: ["Space Grotesk"],
+                        body: ["Inter"],
+                        label: ["Space Grotesk"]
+                    }
+                }
+            }
+        };
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col pt-[88px] pb-16 md:pb-0">
+<!-- TopAppBar -->
+<header class="bg-[#f5f0e8] dark:bg-zinc-900 font-['Space_Grotesk'] font-bold uppercase tracking-tighter fixed full-width top-0 border-b-[3px] border-[#1a1a1a] dark:border-zinc-100 shadow-[4px_4px_0px_0px_#1a1a1a] dark:shadow-[4px_4px_0px_0px_#ffffff] flex justify-between items-center w-full px-6 py-4 max-w-[1440px] mx-auto z-50">
+<div class="text-3xl font-black text-[#1a1a1a] dark:text-zinc-100 italic">
+            CLICK DRIVE
+        </div>
+<nav class="hidden md:flex gap-8 border-b-[3px] border-[#1a1a1a]">
+<a class="text-[#1a1a1a] opacity-70 hover:opacity-100 hover:bg-[#ffcc00] hover:text-[#1a1a1a] transition-all duration-75 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none p-2" href="#">Browse</a>
+<a class="text-[#1a1a1a] opacity-70 hover:opacity-100 hover:bg-[#ffcc00] hover:text-[#1a1a1a] transition-all duration-75 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none p-2" href="#">List Car</a>
+<a class="text-[#1a1a1a] opacity-70 hover:opacity-100 hover:bg-[#ffcc00] hover:text-[#1a1a1a] transition-all duration-75 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none p-2" href="#">Support</a>
+</nav>
+<div class="flex gap-4">
+<button class="hidden md:block font-headline uppercase font-bold text-sm bg-primary text-on-primary px-6 py-2 border-2 border-primary shadow-[4px_4px_0px_0px_#1a1a1a] hover:bg-on-primary hover:text-primary transition-colors">Sign Up</button>
+<button class="hidden md:block font-headline uppercase font-bold text-sm bg-transparent text-primary px-6 py-2 border-2 border-primary shadow-[4px_4px_0px_0px_#1a1a1a] hover:bg-primary hover:text-on-primary transition-colors">Log In</button>
+<button class="md:hidden">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+</div>
+</header>
+<main class="flex-grow w-full max-w-[1440px] mx-auto p-6 flex flex-col gap-12">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- User Info Card -->
+<section class="lg:col-span-4 flex flex-col gap-6">
+<div class="bg-surface border-4 border-outline p-8 shadow-[8px_8px_0px_0px_#1a1a1a] flex flex-col items-center text-center">
+<div class="w-32 h-32 rounded-none border-4 border-outline mb-6 overflow-hidden shadow-[4px_4px_0px_0px_#1a1a1a]">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="close up portrait of a confident young man with short dark hair wearing a minimalist white t-shirt against a plain bright background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAb7UkWO3WXyjt4lTkBDF1GlE8SPJMtyscl_j2UJowjaLmhaqAf0wsQEo9Abkh3lzmVozKW7jfj6uBhmRrIZ6ds_tGSd1CmN8p90rAyQo7vJgHMAQTz4Nk0soL-NYR24o9y4hC0yTxhBvoCIvBgkw3kHRBHfUDR_HCGV19SkB1wkuCTUslYu0AWqgH3uf1qI_Afimip0EzzKjQ3S4RDMwBXiJhTHbgayDsILYkwar4W8iTdsEWivd8JWvPXBakIqXjATIDUmrxgILY"/>
+</div>
+<h1 class="font-headline font-black text-4xl uppercase tracking-tighter mb-2">Alex Mercer</h1>
+<p class="font-body text-on-surface-variant font-medium mb-8">alex.mercer@example.com</p>
+<div class="w-full flex flex-col gap-4">
+<button class="w-full font-headline uppercase font-bold text-lg bg-primary-container text-on-primary-container px-6 py-4 border-4 border-primary shadow-[4px_4px_0px_0px_#1a1a1a] hover:bg-primary hover:text-on-primary transition-colors flex justify-center items-center gap-2">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+                            Edit Profile
+                        </button>
+<button class="w-full font-headline uppercase font-bold text-lg bg-surface text-primary px-6 py-4 border-4 border-primary shadow-[4px_4px_0px_0px_#1a1a1a] hover:bg-secondary hover:text-white transition-colors flex justify-center items-center gap-2">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                            Settings
+                        </button>
+</div>
+</div>
+</section>
+<!-- Main Content Area -->
+<section class="lg:col-span-8 flex flex-col gap-12">
+<!-- My Uploaded Cars -->
+<div>
+<h2 class="font-headline font-black text-5xl uppercase tracking-tighter mb-8 border-b-8 border-primary pb-2 inline-block">My Uploaded Cars</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Car Card 1 -->
+<div class="bg-surface border-4 border-outline p-6 shadow-[6px_6px_0px_0px_#1a1a1a] hover:-translate-y-1 hover:shadow-[8px_8px_0px_0px_#1a1a1a] transition-all cursor-pointer">
+<div class="h-48 border-4 border-outline mb-4 overflow-hidden relative">
+<img alt="Porsche 911" class="w-full h-full object-cover" data-alt="sleek matte black sports car parked in an industrial urban setting with dramatic angular lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjoo50YlaYRp5q5Hk8XJKe-C9xqtaTgo0xl2n0z4RiLUES5i4KH0cOzQbfHKYBLdFpiZUhMbkE1dNALuh1C3jFPUaN3kI12iY9B3hOcgSGtOALu-OfikN1FZht43UytizCeY1D2WFgtTndFSNtMes98fOCxOMXqOHTUb-RtapYGON_qe1ONlDlu8yM24-_xiRUJpT12TSdTELmTpJPEnS1tLX-HoC4Kki3TMPg4O_2nILejMjl1mhqPr1VF51Z-n3qfrut4wyTwUI"/>
+<span class="absolute top-2 right-2 bg-primary-container text-on-primary-container font-headline font-bold uppercase px-3 py-1 border-2 border-primary text-xs">Active</span>
+</div>
+<h3 class="font-headline font-bold text-2xl uppercase mb-1">Porsche 911 GT3</h3>
+<p class="font-body text-sm font-medium text-on-surface-variant mb-4">2022 • Los Angeles, CA</p>
+<div class="flex justify-between items-center border-t-4 border-outline pt-4">
+<div class="font-headline font-bold text-xl">$450/day</div>
+<div class="flex gap-2">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+<span class="font-bold">1.2k</span>
+</div>
+</div>
+</div>
+<!-- Add New Car Card -->
+<div class="bg-surface-container-high border-4 border-dashed border-outline p-6 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-surface-variant transition-colors min-h-[350px]">
+<span class="material-symbols-outlined text-6xl text-on-surface-variant mb-4" data-icon="add_circle">add_circle</span>
+<h3 class="font-headline font-bold text-2xl uppercase">List Another Car</h3>
+</div>
+</div>
+</div>
+<!-- Rented Cars History -->
+<div>
+<h2 class="font-headline font-black text-5xl uppercase tracking-tighter mb-8 border-b-8 border-primary pb-2 inline-block">Rented Cars</h2>
+<div class="flex flex-col gap-6">
+<!-- Rental History Item 1 -->
+<div class="bg-surface border-4 border-outline p-0 shadow-[6px_6px_0px_0px_#1a1a1a] flex flex-col sm:flex-row">
+<div class="w-full sm:w-1/3 h-48 sm:h-auto border-b-4 sm:border-b-0 sm:border-r-4 border-outline overflow-hidden">
+<img alt="Range Rover" class="w-full h-full object-cover" data-alt="white luxury suv parked on a scenic coastal highway overlooking the ocean on a bright sunny day" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxpypCp9-ugmtuPPL3n8Qeo50lZ6tDsoxTZx8GgC0rKFTQkhvikfgszmGIeDtq07res64IwOCyXADe046eD4p7K5U7nB3G5de_rFQB23N4TfeGXi-rYlKN9OL1Qxo2L0mu4kuKCDkKhGU7jidmTmJnapcoaHV4TM3C-njtHWZo50zQcO62ju55aQOqwXtMOl5i93SASFCXruyDoP02U1h5Nnul9EFk-JXqpEF0PvP7I_wyGtmzwcWat4LpuDuCEubnyCoC9dGxhtw"/>
+</div>
+<div class="p-6 flex flex-col justify-between w-full sm:w-2/3">
+<div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline font-bold text-2xl uppercase">Range Rover Sport</h3>
+<span class="bg-surface-dim text-on-surface font-headline font-bold uppercase px-2 py-1 border-2 border-primary text-xs">Completed</span>
+</div>
+<p class="font-body text-sm font-medium text-on-surface-variant mb-4">Oct 12 - Oct 15, 2023 • San Francisco, CA</p>
+</div>
+<div class="flex justify-between items-center mt-4 pt-4 border-t-2 border-outline">
+<div class="font-headline font-bold text-xl">$850 Total</div>
+<button class="font-headline uppercase font-bold text-sm bg-transparent text-primary px-4 py-2 border-2 border-primary hover:bg-primary hover:text-on-primary transition-colors">Book Again</button>
+</div>
+</div>
+</div>
+<!-- Rental History Item 2 -->
+<div class="bg-surface border-4 border-outline p-0 shadow-[6px_6px_0px_0px_#1a1a1a] flex flex-col sm:flex-row opacity-80">
+<div class="w-full sm:w-1/3 h-48 sm:h-auto border-b-4 sm:border-b-0 sm:border-r-4 border-outline overflow-hidden grayscale">
+<img alt="BMW M4" class="w-full h-full object-cover" data-alt="blue sports coupe driving fast on a winding mountain road with motion blur effect" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2oNEdFG5qbVWywyJnpTnuCb73mTzn8cjpIRArIU3gEZoFZ_fNv_DCRcyIQqQJBJo_EcnsoeWmq6Jj2SL-BSm5cv9JFgvgDO7KzJrYsuujho1lK5Zv4aIkaMF1Ve8dxbQBaLrMUdIRF3salZOPU9Ce3kswbIxeQGiphPy02xjjyUOAcM1BKY4Wi0hTGqQM5mKPYaJM-LbjFkw_b6kqyCo_9HqxobD63bM3Y41k3FEf658m-fXnmQ2vWCRkcJQWBWuUmU_necFVduc"/>
+</div>
+<div class="p-6 flex flex-col justify-between w-full sm:w-2/3">
+<div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline font-bold text-2xl uppercase">BMW M4 Competition</h3>
+<span class="bg-surface-dim text-on-surface font-headline font-bold uppercase px-2 py-1 border-2 border-primary text-xs">Completed</span>
+</div>
+<p class="font-body text-sm font-medium text-on-surface-variant mb-4">Aug 05 - Aug 07, 2023 • Miami, FL</p>
+</div>
+<div class="flex justify-between items-center mt-4 pt-4 border-t-2 border-outline">
+<div class="font-headline font-bold text-xl">$600 Total</div>
+<button class="font-headline uppercase font-bold text-sm bg-transparent text-primary px-4 py-2 border-2 border-primary hover:bg-primary hover:text-on-primary transition-colors">Book Again</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 bg-[#f5f0e8] dark:bg-zinc-900 border-t-[3px] border-[#1a1a1a] dark:border-zinc-100 font-['Space_Grotesk'] font-bold text-[10px] uppercase">
+<a class="flex flex-col items-center justify-center text-[#1a1a1a] dark:text-zinc-400 opacity-80 hover:bg-[#0055ff] hover:text-white active:scale-95 transition-transform w-full h-full" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+            Home
+        </a>
+<a class="flex flex-col items-center justify-center text-[#1a1a1a] dark:text-zinc-400 opacity-80 hover:bg-[#0055ff] hover:text-white active:scale-95 transition-transform w-full h-full" href="#">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+            Explore
+        </a>
+<a class="flex flex-col items-center justify-center text-[#1a1a1a] dark:text-zinc-400 opacity-80 hover:bg-[#0055ff] hover:text-white active:scale-95 transition-transform w-full h-full" href="#">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+            Upload
+        </a>
+<a class="flex flex-col items-center justify-center bg-[#ffcc00] text-[#1a1a1a] border-x-[2px] border-[#1a1a1a] h-full px-4 hover:bg-[#0055ff] hover:text-white active:scale-95 transition-transform w-full" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+            Profile
+        </a>
+</nav>
+<!-- Footer -->
+<footer class="bg-[#1a1a1a] dark:bg-black font-['Space_Grotesk'] uppercase text-xs tracking-widest w-full border-t-[3px] border-[#ffcc00] flex flex-col md:flex-row justify-between items-center p-12 gap-6 mt-12 mb-16 md:mb-0">
+<div class="text-[#f5f0e8]">
+            © 2024 CLICK DRIVE — FORM FOLLOWS FUNCTION.
+        </div>
+<div class="flex gap-6">
+<a class="text-[#f5f0e8] opacity-60 hover:text-[#e63b2e] transition-colors" href="#">Terms</a>
+<a class="text-[#f5f0e8] opacity-60 hover:text-[#e63b2e] transition-colors" href="#">Privacy</a>
+<a class="text-[#f5f0e8] opacity-60 hover:text-[#e63b2e] transition-colors" href="#">Fleet</a>
+<a class="text-[#f5f0e8] opacity-60 hover:text-[#e63b2e] transition-colors" href="#">Careers</a>
+</div>
+<div class="text-[#ffcc00] font-black text-xl">
+            CD.
+        </div>
+</footer>
+</body></html>
